@@ -1,52 +1,76 @@
 @model IEnumerable<library.Models.Book>
-<div class="row">
-    <div class="col-md-12">
 
-        <div class="card">
-            <div class="card-body">
-                @if (TempData["message"] != null)
-                {
-                    <div class="alert alert-success">
-                        @TempData["message"]
-                    </div>
-                }
-                <a asp-action="Create" asp-controller="Book" class="btn btn-primary">Create New Book</a>
-                <div class="table-responsive">
-                    <table class="table table-sm table-striped table-hover">
-                        <thead>
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold mb-0"><i class="fas fa-book me-2 text-success"></i>Books</h4>
+        <small class="text-muted">Manage your book catalog</small>
+    </div>
+    <a asp-action="Create" asp-controller="Book" class="btn btn-success">
+        <i class="fas fa-plus me-2"></i>Create New Book
+    </a>
+</div>
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-3 mb-3" role="alert">
+        <i class="fas fa-circle-check me-2"></i>@TempData["message"]
+        <button type="button" class="btn-close" data-mdb-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>TITLE</th>
+                        <th>AUTHOR</th>
+                        <th>AVAILABLE</th>
+                        <th class="text-end pe-4">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in Model)
+                    {
                         <tr>
-                            <th>ID</th>
-                            <th>TITLE</th>
-                            <th>AUTHOR</th>
-                            <th>AVAILABLE</th>
-                            <th>ACTIONS</th>
+                            <td class="ps-4 text-muted">#@book.Id</td>
+                            <td class="fw-semibold">@book.Title</td>
+                            <td class="text-muted">@book.Author</td>
+                            <td>
+                                @if (book.Available)
+                                {
+                                    <span class="badge bg-success rounded-pill">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger rounded-pill">Unavailable</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <form asp-action="Destroy" asp-controller="Book" asp-route-id="@book.Id" method="post" class="d-inline">
+                                    <a asp-action="Show" asp-controller="Book" asp-route-id="@book.Id"
+                                       class="btn btn-sm btn-outline-info me-1">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-controller="Book" asp-route-id="@book.Id"
+                                       class="btn btn-sm btn-outline-warning me-1">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
-                        </thead>
-                        <tbody>
-                        @foreach (var book in Model)
-                        {
-                            <tr>
-                                <td>@book.Id</td>
-                                <td>@book.Title</td>
-                                <td>@book.Author</td>
-                                <td>@book.Available</td>
-                                <td>
-                                    <form asp-action="Destroy" asp-controller="Book" asp-route-id="@book.Id"
-                                          method="post">
-                                        <a asp-action="Show" asp-controller="Book" asp-route-id="@book.Id"
-                                           class="btn btn-sm btn-info">Details</a>
-                                        <a asp-action="Edit" asp-controller="Book" asp-route-id="@book.Id"
-                                           class="btn btn-sm btn-warning">Edit</a>
-                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                    </form>
-                                </td>
-                            </tr>
-                        }
-
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+                    }
+                </tbody>
+            </table>
         </div>
     </div>
 </div>

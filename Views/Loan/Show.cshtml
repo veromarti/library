@@ -1,11 +1,46 @@
 @model library.Models.Loan
 
-<div class="card">
-    <div class="card-body">
-        <p>User : @Model.User.Name</p>
-        <p>Phone : @Model.User.Phone</p>
-        <p>Book : @Model.Book.Title</p>
-        <p>Date : @Model.CreatedAt</p>
-        <a asp-action="Index" asp-controller="Loan">Go Back</a>
+@{
+    ViewData["Title"] = "Loan Details";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" asp-controller="Loan" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <div>
+        <h4 class="fw-bold mb-0"><i class="fas fa-eye me-2 text-info"></i>Loan Details</h4>
+        <small class="text-muted">Viewing loan information</small>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-body p-4">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted">User</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.User.Name</dd>
+
+                    <dt class="col-sm-4 text-muted">Phone</dt>
+                    <dd class="col-sm-8">@Model.User.Phone</dd>
+
+                    <dt class="col-sm-4 text-muted">Book</dt>
+                    <dd class="col-sm-8">@Model.Book.Title</dd>
+
+                    <dt class="col-sm-4 text-muted">Date</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt?.ToString("yyyy-MM-dd")</dd>
+                </dl>
+                <hr />
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-controller="Loan" asp-route-id="@Model.Id" class="btn btn-warning btn-sm">
+                        <i class="fas fa-pen me-1"></i>Edit
+                    </a>
+                    <a asp-action="Index" asp-controller="Loan" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Go Back
+                    </a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

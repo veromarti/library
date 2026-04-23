@@ -1,29 +1,50 @@
 @model library.Models.Book
 
+@{
+    ViewData["Title"] = "New Book";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" asp-controller="Book" class="btn btn-outline-secondary btn-sm me-3">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+    <div>
+        <h4 class="fw-bold mb-0"><i class="fas fa-plus me-2 text-success"></i>New Book</h4>
+        <small class="text-muted">Add a new book to the catalog</small>
+    </div>
+</div>
+
 <div class="row">
-    <div class="col-md-4 offset-md-4">
+    <div class="col-md-6 offset-md-3">
         <div class="card">
-            <div class="card-body">
+            <div class="card-body p-4">
                 <form asp-action="Store" asp-controller="Book" method="post">
-                    <div class="mt-4">
-                        <label asp-for="Title">Title</label>
-                        <input asp-for="Title" class="form-control" type="text" placeholder="Cien años de soledad">
+                    <div class="mt-3">
+                        <label asp-for="Title" class="form-label fw-semibold">Title</label>
+                        <input asp-for="Title" class="form-control" type="text" placeholder="e.g. Cien años de soledad" />
                     </div>
-                    <div class="mt-4">
-                        <label asp-for="Author">Author</label>
-                        <input asp-for="Author" type="text" class="form-control" placeholder="Gabriel Garcia Marquez">
+                    <div class="mt-3">
+                        <label asp-for="Author" class="form-label fw-semibold">Author</label>
+                        <input asp-for="Author" type="text" class="form-control" placeholder="e.g. Gabriel García Márquez" />
                     </div>
-                    <div class="mt-4">
-                        <label asp-for="Available">Available</label>
-                        <input asp-for="Available" type="text" class="form-control">
+                    <div class="mt-3">
+                        <label asp-for="Available" class="form-label fw-semibold">Available</label>
+                        <input asp-for="Available" type="text" class="form-control" placeholder="true / false" />
                     </div>
+
                     @if (TempData["message"] != null)
                     {
-                        <div class="alert alert-danger">
-                            @TempData["message"]
+                        <div class="alert alert-danger rounded-3 mt-3">
+                            <i class="fas fa-circle-xmark me-2"></i>@TempData["message"]
                         </div>
                     }
-                    <button type="submit" class="btn btn-primary">Create</button>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-floppy-disk me-2"></i>Create
+                        </button>
+                        <a asp-action="Index" asp-controller="Book" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
                 </form>
             </div>
         </div>
