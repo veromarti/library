@@ -21,7 +21,7 @@ COPY --from=build /out .
 ENV ASPNETCORE_ENVIRONMENT=Development
 
 # Exponer puerto
-EXPOSE 8084
+EXPOSE 8080
 
 # Comando de inicio
 ENTRYPOINT ["dotnet", "library.dll"]
