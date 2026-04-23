@@ -1,0 +1,31 @@
+@model library.Models.Book
+
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Store" asp-controller="Book" method="post">
+                    <div class="mt-4">
+                        <label asp-for="Title">Title</label>
+                        <input asp-for="Title" class="form-control" type="text" placeholder="Cien años de soledad">
+                    </div>
+                    <div class="mt-4">
+                        <label asp-for="Author">Author</label>
+                        <input asp-for="Author" type="text" class="form-control" placeholder="Gabriel Garcia Marquez">
+                    </div>
+                    <div class="mt-4">
+                        <label asp-for="Available">Available</label>
+                        <input asp-for="Available" type="text" class="form-control">
+                    </div>
+                    @if (TempData["message"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["message"]
+                        </div>
+                    }
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

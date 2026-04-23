@@ -1,0 +1,10 @@
+@model library.Models.User
+
+<div class="card">
+    <div class="card-body">
+        <p>Name : @Model.Name</p>
+        <p>Email : @Model.Email</p>
+        <p>Phone : @Model.Phone</p>
+        <a asp-action="Index" asp-controller="User">Go Back</a>
+    </div>
+</div>

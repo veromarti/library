@@ -1,0 +1,23 @@
+@model library.Models.Loan
+
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Update" asp-controller="Book" method="post">
+                    <input type="hidden" asp-for="Id">
+                    <div class="mt-4">
+                        <label asp-for="UserId" class="form-label">User</label>
+                        <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select"></select>
+                    </div>
+
+                    <div class="mt-4">
+                        <label asp-for="BookId" class="form-label">Book</label>
+                        <select asp-for="BookId" asp-items="ViewBag.Books" class="form-select"></select>
+                    </div>
+                    <button class="btn btn-primary">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+@model library.Models.Loan
+
+<div class="card">
+    <div class="card-body">
+        <p>User : @Model.User.Name</p>
+        <p>Phone : @Model.User.Phone</p>
+        <p>Book : @Model.Book.Title</p>
+        <p>Date : @Model.CreatedAt</p>
+        <a asp-action="Index" asp-controller="Loan">Go Back</a>
+    </div>
+</div>

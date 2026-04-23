@@ -1,0 +1,51 @@
+@model IEnumerable<library.Models.Loan>
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="card">
+            <div class="card-body">
+                @if (TempData["message"] != null)
+                {
+                    <div class="alert alert-success">
+                        @TempData["message"]
+                    </div>
+                }
+                <a asp-action="Create" asp-controller="Loan" class="btn btn-primary">Create New Loan</a>
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped table-hover">
+                        
+                        <thead>
+                        <tr>
+                            <th>USER</th>
+                            <th>BOOK</th>
+                            <th>DATE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var loan in Model)
+                        {
+                            <tr>
+                                <td>@loan.User?.Name</td>
+                                <td>@loan.Book?.Title</td>
+                                <td>@loan.CreatedAt?.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <form asp-action="Destroy" asp-controller="Loan" asp-route-id="@loan.Id"
+                                          method="post">
+                                        <a asp-action="Show" asp-controller="Loan" asp-route-id="@loan.Id"
+                                           class="btn btn-sm btn-info">Details</a>
+                                        <a asp-action="Edit" asp-controller="Loan" asp-route-id="@loan.Id"
+                                           class="btn btn-sm btn-warning">Edit</a>
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

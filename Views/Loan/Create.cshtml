@@ -1,0 +1,32 @@
+@model library.Models.Loan
+
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Store" asp-controller="Loan" method="post">
+                    <div class="mt-4">
+                        <label asp-for="UserId" class="form-label">User</label>
+                        <select asp-for="UserId" asp-items="ViewBag.Users" class="form-select">
+                            <option value="">-- Select user --</option>
+                        </select>
+                    </div>
+                    <div class="mt-4">
+                        <label asp-for="BookId" class="form-label">Book</label>
+                        <select asp-for="BookId" asp-items="ViewBag.Books" class="form-select">
+                            <option value="">-- Select book --</option>
+                        </select>
+                    </div>
+                    
+                    @if (TempData["message"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["message"]
+                        </div>
+                    }
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,31 @@
+@model library.Models.User
+
+<div class="row">
+    <div class="col-md-4 offset-md-4">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Store" asp-controller="User" method="post">
+                    <div class="mt-4">
+                        <label asp-for="Name">Name</label>
+                        <input asp-for="Name" class="form-control" type="text" >
+                    </div>
+                    <div class="mt-4">
+                        <label asp-for="Email">Email</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="Email">
+                    </div>
+                    <div class="mt-4">
+                        <label asp-for="Phone">Phone</label>
+                        <input asp-for="Phone" type="text" class="form-control" placeholder="Phone">
+                    </div>
+                    @if (TempData["message"] != null)
+                    {
+                        <div class="alert alert-danger">
+                            @TempData["message"]
+                        </div>
+                    }
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
